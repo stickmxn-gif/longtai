@@ -75,6 +75,10 @@ function SoundButtons({ muted, toggleMute, musicOff, toggleMusic }) {
 }
 
 // ═══════════════════════ หน้าเริ่ม ═══════════════════════
+// ตัดคำไทยเป็นกลุ่มอักษร (ไม่ให้วรรณยุกต์/สระลอยหลุดจากพยัญชนะ)
+const graphemes = (t) =>
+  typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(t)].map((x) => x.segment) : [t]
+
 // บ่าวหรอยเปลี่ยนอารมณ์ + บทพูดวนไปเรื่อยๆ (แตะจอเพื่อแหย่ให้เปลี่ยนทันที)
 const MOODS = [
   { img: 'mascot', tag: 'ยียวน', line: <>แหลงใต้ได้ม้าย? <b>บ่าวหรอย</b> พาล่องเรือเอง!</> },
@@ -111,11 +115,27 @@ function TitleScreen({ onStart }) {
           <span className="pill">ควิซปักษ์ใต้</span>
         </motion.div>
         <motion.h1 className="logo" initial={{ scale: 0.4, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: -3, opacity: 1 }} transition={{ ...spring, delay: 0.35 }}>
-          <span className="logo-th">ล่องใต้</span>
-          <span className="logo-en">QUEST</span>
+          <span className="logo-th" aria-label="ล่องใต้">
+            {graphemes('ล่องใต้').map((g, i) => (
+              <motion.span key={i} className="lt-drop" aria-hidden="true"
+                initial={{ y: -90, opacity: 0, rotate: -20 }}
+                animate={{ y: 0, opacity: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 13, delay: 0.45 + i * 0.09 }}>
+                <span className="lt-wave" style={{ animationDelay: `${1.6 + i * 0.12}s` }}>{g}</span>
+              </motion.span>
+            ))}
+          </span>
+          <span className="logo-en" aria-label="QUEST">
+            {'QUEST'.split('').map((c, i) => (
+              <motion.span key={i} className="lt-flip" aria-hidden="true"
+                initial={{ rotateX: 90, opacity: 0 }}
+                animate={{ rotateX: 0, opacity: 1 }}
+                transition={{ duration: 0.35, delay: 1.05 + i * 0.07 }}>{c}</motion.span>
+            ))}
+          </span>
         </motion.h1>
         <motion.p className="tagline" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6 }}>
-          คุณรู้จัก <span className="pill coral">คนใต้</span> ดีแค่ไหน?
+          คุณรู้จัก <span className="pill coral wiggle">คนใต้</span> ดีแค่ไหน?
         </motion.p>
       </div>
       <motion.div className="title-bottom" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.8 }}>

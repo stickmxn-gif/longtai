@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# ไฟล์ดิบจาก Magnific (ตัวเลือกที่ไม่ได้ใช้) — ไฟล์ที่ใช้จริงอยู่ใน public/
+art-src/
+.claude/settings.local.json
+*.log
+.DS_Store

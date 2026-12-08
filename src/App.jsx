@@ -75,10 +75,36 @@ function SoundButtons({ muted, toggleMute, musicOff, toggleMusic }) {
 }
 
 // ═══════════════════════ หน้าเริ่ม ═══════════════════════
+// บ่าวหรอยเปลี่ยนอารมณ์ + บทพูดวนไปเรื่อยๆ (แตะจอเพื่อแหย่ให้เปลี่ยนทันที)
+const MOODS = [
+  { img: 'mascot', tag: 'ยียวน', line: <>แหลงใต้ได้ม้าย? <b>บ่าวหรอย</b> พาล่องเรือเอง!</> },
+  { img: 'love', tag: 'หลงรัก', line: <>ข้าวยำราดบูดู… <b>หรอยแรงหู้!</b></> },
+  { img: 'think', tag: 'สงสัย', line: <>“<b>หลบบ้าน</b>” แปลว่าหนีออกจากบ้าน…จริงม้าย?</> },
+  { img: 'oops', tag: 'ช็อก', line: <>หา! ไม่รู้จัก “<b>ขี้หมิ้น</b>”? ก็ขมิ้นนั่นแหละ!</> },
+  { img: 'angry', tag: 'ของขึ้น', line: <>ใครว่าแกงเหลืองเผ็ด! <b>เผ็ดนิดเดียว</b>เอง!!</> },
+  { img: 'wink', tag: 'หยอด', line: <>ตอบถูกหมด เดี๋ยวบ่าวเลี้ยง<b>หนมจีน</b>เอง</> },
+  { img: 'happy', tag: 'ฟิน', line: <>พร้อมแล้วกด <b>ออกเรือ!</b> ไปล่องใต้กัน!</> },
+  { img: 'sleepy', tag: 'ง่วง', line: <>ยังไม่ออกเรือ… บ่าว<b>หลับ</b>แล้วนะ zzz</> },
+]
+
 function TitleScreen({ onStart }) {
+  const [mi, setMi] = useState(0)
+  const mood = MOODS[mi]
+  useEffect(() => {
+    const t = setTimeout(() => setMi((i) => (i + 1) % MOODS.length), 3400)
+    return () => clearTimeout(t)
+  }, [mi])
+  useEffect(() => {
+    MOODS.forEach((m) => { const im = new Image(); im.src = `/art/${m.img}.webp` })
+  }, [])
+  const poke = (e) => {
+    if (e.target.closest('button')) return
+    play('tap', { rate: 1.2 })
+    setMi((i) => (i + 1) % MOODS.length)
+  }
   return (
-    <motion.div className="screen title-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }}>
-      <Scene variant="day" mascot="/art/mascot.webp" />
+    <motion.div className="screen title-screen" onClick={poke} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }}>
+      <Scene variant="day" mascot={`/art/${mood.img}.webp`} />
       <div className="title-top">
         <motion.div className="eyebrow" initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
           <span className="pill dark">GAME</span>
@@ -93,8 +119,23 @@ function TitleScreen({ onStart }) {
         </motion.p>
       </div>
       <motion.div className="title-bottom" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.8 }}>
-        <div className="speech">
-          แหลงใต้ได้ม้าย? <b>บ่าวหรอย</b> พาล่องเรือเอง!
+        <div className="speech-wrap">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mi}
+              className="speech"
+              initial={{ scale: 0.5, y: 10, opacity: 0, rotate: -4 }}
+              animate={{ scale: 1, y: 0, opacity: 1, rotate: 0 }}
+              exit={{ scale: 0.7, y: -6, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 520, damping: 22 }}
+            >
+              <span className="mood-tag">{mood.tag}</span>
+              {mood.line}
+            </motion.div>
+          </AnimatePresence>
+          <div className="mood-dots">
+            {MOODS.map((_, i) => <i key={i} className={i === mi ? 'on' : ''} />)}
+          </div>
         </div>
         <GameButton onClick={onStart} className="big blink-shadow">
           ออกเรือ! <span className="tri">▶</span>

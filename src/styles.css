@@ -245,6 +245,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-top: 2.5px solid var(--ink);
   rotate: 45deg;
 }
+.speech-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 58px; cursor: pointer; }
+.speech .mood-tag { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 8px; background: var(--ink); color: var(--sun); font-size: 11px; font-weight: 700; vertical-align: 1px; }
+.mood-dots { display: flex; gap: 4px; }
+.mood-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 244, 223, 0.55); border: 1.5px solid var(--ink); transition: all 0.2s; }
+.mood-dots i.on { width: 16px; border-radius: 4px; background: var(--sun); }
+.scene image.pose-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: posePop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes posePop { 0% { transform: scale(0.7, 1.15); } 45% { transform: scale(1.15, 0.88); } 70% { transform: scale(0.95, 1.05); } 100% { transform: scale(1); } }
 .meta-row { display: flex; gap: 6px; font-size: 12px; font-weight: 700; color: var(--cream); text-shadow: 0 1px 0 var(--ink), 0 0 6px rgba(0, 0, 0, 0.35); }
 
 /* ─────────── เลือกโหมด ─────────── */

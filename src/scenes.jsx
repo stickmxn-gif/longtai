@@ -281,7 +281,7 @@ export function LongtailBoat({ mascot, wake = true, small = false }) {
         </g>
       )}
       {/* มาสคอตบนเรือ */}
-      {mascot && <image href={mascot} x={74} y={-92} width={150} height={150} />}
+      {mascot && <image key={mascot} className="pose-pop" href={mascot} x={74} y={-92} width={150} height={150} />}
       {/* ผ้าแพรสามสีผูกหัวเรือ */}
       <g className="ribbon">
         <path d="M10 10 C-6 20 -12 34 -4 46" stroke="#E8433A" strokeWidth={6} fill="none" strokeLinecap="round" />

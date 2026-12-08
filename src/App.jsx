@@ -94,7 +94,7 @@ function TitleScreen({ onStart }) {
       </div>
       <motion.div className="title-bottom" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.8 }}>
         <div className="speech">
-          แหลงใต้ได้ม้าย? <b>บ่าวเงือก</b> พาล่องเรือเอง!
+          แหลงใต้ได้ม้าย? <b>บ่าวหรอย</b> พาล่องเรือเอง!
         </div>
         <GameButton onClick={onStart} className="big blink-shadow">
           ออกเรือ! <span className="tri">▶</span>
@@ -622,7 +622,7 @@ function ResultScreen({ mode, data, onReplay, onModes }) {
             <motion.div className="rank-tip" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...spring, delay: 0.6 }}>
               <img src="/art/mascot.webp" alt="" />
               <p>
-                <b>บ่าวเงือกแนะนำ:</b> {rank.tip}
+                <b>บ่าวหรอยแนะนำ:</b> {rank.tip}
               </p>
             </motion.div>
             <div className="result-actions">
@@ -704,7 +704,7 @@ function Poster() {
         ดีแค่ไหน<span className="q">?</span>
       </h1>
       <p className="poster-blurb">
-        ล่องเรือหัวโทงไปกับ <b>“บ่าวเงือก”</b> นกเงือกกัปตันเรือ ผ่าน 12 ด่านจากชุมพรถึงนราธิวาส ตอบคำถามเรื่อง
+        ล่องเรือหัวโทงไปกับ <b>“บ่าวหรอย”</b> หนุ่มใต้หัวโตโพกผ้าขาวม้า ผ่าน 12 ด่านจากชุมพรถึงนราธิวาส ตอบคำถามเรื่อง
         <span className="pill tiny" style={{ background: CATS.lang.color, color: '#fff' }}>แหลงใต้</span>
         <span className="pill tiny" style={{ background: CATS.food.color, color: '#fff' }}>อาหาร</span>
         <span className="pill tiny" style={{ background: CATS.place.color, color: '#fff' }}>ถิ่นที่</span>
@@ -731,7 +731,7 @@ function Poster() {
           </div>
         ))}
       </div>
-      <img src="/art/mascot.webp" alt="บ่าวเงือก มาสคอต" className="poster-mascot" />
+      <img src="/art/mascot.webp" alt="บ่าวหรอย มาสคอต" className="poster-mascot" />
       <svg className="poster-waves" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 50 Q50 20 100 50 T200 50 T300 50 T400 50 T500 50 T600 50 T700 50 T800 50 V120 H0Z" fill="#22BDB6" stroke={INK} strokeWidth="4" />
         <path d="M0 80 Q60 56 120 80 T240 80 T360 80 T480 80 T600 80 T720 80 T840 80 V120 H0Z" fill="#0E7A86" stroke={INK} strokeWidth="4" />
